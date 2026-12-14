@@ -137,3 +137,4 @@ Every game native in `docs/natives-named.json` and [vimp.app/natives](https://vi
 GTA VI NativeDB from ScriptHook VI (https://github.com/modpapi/scripthook-vi), CC BY 4.0, via ViceHook. VI:MP scripting layer and docs are GPL-3.0-or-later.
 
 No game files, binary RVAs, or disassembled game code are included in these catalogs.
+<!-- sync test: the next sync removes this line -->
