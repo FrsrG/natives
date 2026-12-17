@@ -12,7 +12,10 @@ touching the mod: a reference like FiveM's natives reference.
 | [`catalog/natives-unnamed.json`](catalog/natives-unnamed.json) | The natives the game has no name for yet, as `N_0x<hash>`. |
 | [`catalog/NATIVES.md`](catalog/NATIVES.md) | The guide: how scripts call natives, and what each confidence badge means. |
 | [`catalog/natives_vimp_names.json`](catalog/natives_vimp_names.json) | Names VI:MP found itself for natives the NativeDB leaves unnamed, each with how it was found. |
+| [`notes/`](notes) | What people found out about natives while writing their scripts, one file per native. vimp.app/natives shows them. |
 | [`tools/check.py`](tools/check.py) | Checks a catalog before it is published. |
+| [`tools/notes.py`](tools/notes.py) | Checks the notes and builds `notes/index.json`. |
+| [`.claude/skills/vimp/`](.claude/skills/vimp) | The `/vimp` skill: turns what a resource found out into notes (below). |
 
 To read them from code or a page, use the raw files (GitHub allows other sites to fetch them):
 
@@ -24,6 +27,26 @@ https://raw.githubusercontent.com/VI-MP/natives/main/catalog/natives-unnamed.jso
 `natives-named.json` is `{meta, namespaces, cfx, events, natives}`; each native is
 `{"n": FiveM-style name, "g": game name, "id": "0x<hash>", "ns": namespace, "r": return type, "p": [argument types]}`,
 and the unnamed ones are the same without `g`. `meta` has the game build, the counts and the attribution.
+
+## Contribute what you found
+
+If your script taught you something about a native (what it does, what its arguments mean, what breaks, whether
+other players see it), add it to [`notes/`](notes) with a pull request. You do not need to share your script.
+
+With [Claude Code](https://claude.com/claude-code), the `/vimp` skill does it for you. Install it once:
+
+```
+git clone https://github.com/VI-MP/natives
+cp -r natives/.claude/skills/vimp ~/.claude/skills/            # PowerShell: Copy-Item -Recurse natives\.claude\skills\vimp $HOME\.claude\skills\
+```
+
+Then, in the folder that holds your resources, run `/vimp <resource>`, for example `/vimp esx_identity`. It lists
+the natives the resource calls, asks what you tested, shows you the notes before anything is sent, and opens the pull
+request from your fork. Other agents (Codex, Cursor...) can follow the same steps from
+[`.claude/skills/vimp/SKILL.md`](.claude/skills/vimp/SKILL.md). By hand: see [`notes/README.md`](notes/README.md).
+
+Notes are in English and say how the finding is known (tested in game, read in the game's code, or seen in a
+script). Nothing is guessed.
 
 ## Where it comes from
 
