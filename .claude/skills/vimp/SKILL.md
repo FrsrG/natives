@@ -62,7 +62,11 @@ Rules:
 
 - **Never guess.** Write only what the code, the person or a test shows, and say which one. If nobody knows what a
   native does, do not write a note for it: an empty or invented note is worse than none.
-- Skip a native when the resource shows nothing new about it (a plain `PlayerPedId()` adds nothing).
+- Skip a native when the resource shows nothing new about it (a plain `PlayerPedId()` adds nothing). The exception:
+  a native that changes something other players should see (appearance, a vehicle, an object, the world) always
+  gets a note saying so, even when nothing else is new, so the page keeps it and not only the pull request.
+- Put the network part in the note too, in plain words: "Changes the ped's face; other players must see it, so it
+  needs sync" or "Local only: reads state".
 - No whole scripts. Two to six lines showing the call are fine. Never copy secrets, server addresses, tokens or
   personal data from the resource.
 - When `has_note` is true, read the current note first
