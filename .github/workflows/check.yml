@@ -1,0 +1,17 @@
+# Checks every pull request: the catalog still parses (tools/check.py) and every note in notes/ is valid and in
+# notes/index.json (tools/notes.py --check).
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check.py
+      - run: python3 tools/notes.py --check
+      - run: python3 .claude/skills/vimp/scan.py tools --catalog . > /dev/null
